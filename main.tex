@@ -31,7 +31,7 @@
 \usepackage{xurl}
 \begin{document}
 \begin{abstract}
-We consider a nearest-neighbour excited random walk on the integers in an iid cookie environment. Every cookie has nonnegative drift, and the environment satisfies weak ellipticity. If $\delta$ is the expected total drift at one site, then the limiting speed is zero for $\delta\le2$ and strictly positive for $\delta>2$. No bound on the number or positions of the non-neutral cookies, and no decay assumption on the stack depth, is required. This answers Problem~5.3 of Kosygina and Zerner. The proof at $\delta=2$ represents each cookie as a mixture of a deterministic right step and a fair step, then moves the deterministic steps to the front of the stack. The resulting branching chain has arbitrary integrable mean-two emigration, with positive probability of no emigration. A convex-order comparison with a three-point emigration law shows that its stationary mean is infinite. For the three-point law, this follows from a generating-function identity. A direct downcrossing argument then gives zero speed.
+We consider a nearest-neighbour excited random walk on the integers in an iid cookie environment. Every cookie has nonnegative drift, and the environment satisfies weak ellipticity. If $\delta$ is the expected total drift at one site, then the limiting speed is zero for $\delta\le2$ and strictly positive for $\delta>2$. No bound on the number or positions of the non-neutral cookies, and no decay assumption on the stack depth, is required. This answers Problem~5.3 of Kosygina and Zerner. The proof at $\delta=2$ splits each cookie of strength $p$: with probability $2p-1$ the walk steps right, and otherwise it steps according to a fair coin. Those sure right steps are then moved to the front of the stack. The resulting branching chain has arbitrary integrable mean-two emigration, with positive probability of no emigration. A convex-order comparison with a three-point emigration law shows that its stationary mean is infinite. For the three-point law, this follows from a generating-function identity. A direct downcrossing argument then gives zero speed.
 \end{abstract}
 \maketitle
 
@@ -381,7 +381,7 @@ Put
 \]
 These hitting times are finite almost surely. Indeed, using independent uniform variables at successive times couples the walk with a simple symmetric random walk $S$ started at zero so that every increment of $X$ is at least the corresponding increment of $S$. Thus $X_t\ge S_t$ for all $t$, and the nearest-neighbour walk $X$ reaches every positive integer.
 
-Let $D_n(x)$ be the number of steps from $x$ to $x-1$ before $T_n$. For $0\le x<n$, the number of right steps from $x$ before $T_n$ is $D_n(x+1)+1$. The last departure from $x$ before $T_n$ is to the right. Hence the preassigned coin sequences give the pathwise recursion
+We use the downcrossing representation of Basdevant and Singh~\cite{BS08}. Let $D_n(x)$ be the number of steps from $x$ to $x-1$ before $T_n$. For $0\le x<n$, the number of right steps from $x$ before $T_n$ is $D_n(x+1)+1$. The last departure from $x$ before $T_n$ is to the right. Hence the preassigned coin sequences give the pathwise recursion
 \begin{equation}\label{eq:downcross}
  D_n(n)=0,\qquad D_n(x)=F_x(D_n(x+1)+1),\quad 0\le x<n.
 \end{equation}
@@ -477,6 +477,8 @@ The author holds equity in Heights Labs and in Convex Nexus Capital and has a ma
 
 \section*{Declaration of generative AI and AI-assisted technologies}
 The paper comes out of Math Brain, an ongoing project on the use of AI systems for research mathematics. An initial proof was recorded in that project in September 2026. In October 2026, OpenAI's GPT-6 Astra model was used to review and revise the argument, derive the generating-function proof and the direct hitting-time comparison, check references, and prepare the manuscript. Separate instances and a separately tasked AI agent reviewed the mathematical arguments. These checks are not peer review. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+The results rest on the work of others. The question is Problem~5.3 of Kosygina and Zerner~\cite{KZ13}. The proof uses the law of large numbers and speed monotonicity of Zerner~\cite{Zerner05} and Kosygina and Zerner~\cite{KZ13}, and the bounded-stack criterion of Kosygina and Zerner~\cite{KZ08}. It also uses the downcrossing representation of Basdevant and Singh~\cite{BS08}, whose criterion for finite deterministic stacks is the one extended in~\cite{KZ08}. The new steps are the infinite stationary mean for branching chains with arbitrary integrable mean-two emigration (Section~\ref{sec:emigration}) and the separation of sure right steps from fair steps (Section~\ref{sec:walk}).
 
 \section*{Data availability}
 No data were used. The manuscript and LaTeX source are available at\par
